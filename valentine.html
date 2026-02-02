@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Evuuuuu</title>
+  <style>
+    main {
+      background-color: pink;
+      height: 80vh;
+      min-width: 300px;
+      max-width: 900px;
+      margin: 20px auto;
+      border-radius: 20px;
+      position: relative; /* Needed for absolute button movement */
+    }
+    div.buttons {
+      background-image: url(image.png);
+      background-size: cover;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 50%;
+      position: relative;
+    }
+    header {
+      padding: 30px 0;
+      font-size: 2.5em;
+      font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+      border-bottom: 10px double whitesmoke;
+      text-align: center;
+    }
+    button {
+      position: absolute; /* Needed for free movement */
+      border-radius: 5px;
+      border: 1px solid whitesmoke;
+      backdrop-filter: blur(300px);
+      background-color: rgba(255, 255, 255, 0.408);
+      color: red;
+      font-size: 20px;
+      height: 40px;
+      width: 60px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    button.yes {
+      left: 30%;
+      top: 50%;
+    }
+    button.no {
+      left: 60%;
+      top: 50%;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      Will you be my Valentine? 💖
+    </header>
+    <div class="buttons">
+      <button class="yes" id="yesBtn">Yes</button>
+      <button class="no" id="noBtn">No</button>
+    </div>
+  </main>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+
+    noBtn.addEventListener('click', () => {
+      alert('And I trusted you 😭😿');
+    });
+
+    yesBtn.addEventListener('mouseenter', () => {
+      const main = document.querySelector('main');
+      const maxX = main.clientWidth - yesBtn.offsetWidth;
+      const maxY = main.clientHeight - yesBtn.offsetHeight - document.querySelector('header').offsetHeight;
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      yesBtn.style.left = randomX + 'px';
+      yesBtn.style.top = randomY + 'px';
+    });
+  </script>
+</body>
+</html>
